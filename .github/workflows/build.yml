@@ -19,6 +19,9 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
+      - name: Accept Android SDK licenses
+        run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
+
       - name: Enable Premium features locally
         run: echo "DEBUG_PREMIUM=true" >> local.properties
 
@@ -33,3 +36,4 @@ jobs:
         with:
           name: LLM-Hub-Clean-APK
           path: android/app/build/outputs/apk/debug/*.apk
+          
